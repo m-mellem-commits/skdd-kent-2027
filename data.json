@@ -1,0 +1,54 @@
+{
+  "_hjelp": "Endre seter under 'seats' (out = utreise 20.05, home = retur 23.05). Lagre med 'Commit changes'. Siden oppdateres etter 1–2 minutter.",
+  "seats": {
+    "birgitte": {
+      "home": "",
+      "out": "18A"
+    },
+    "caroline": {
+      "home": "",
+      "out": "18E"
+    },
+    "hanne": {
+      "home": "",
+      "out": "17F"
+    },
+    "helene": {
+      "home": "",
+      "out": "17B"
+    },
+    "hilde": {
+      "home": "",
+      "out": "17D"
+    },
+    "karianne": {
+      "home": "",
+      "out": "17A"
+    },
+    "marianne": {
+      "home": "",
+      "out": "18B"
+    },
+    "mette": {
+      "home": "",
+      "out": "17C"
+    }
+  },
+  "stay": {
+    "addr": "Find Us Mermaid St, Rye, TN31",
+    "in": "20.5.2027",
+    "name": "Jeakes House",
+    "notes": "https://jeakeshouse.com/",
+    "out": "23.05.2027"
+  },
+  "photos": {
+    "birgitte": "photos/birgitte.jpg",
+    "caroline": "photos/caroline.jpg",
+    "hanne": "photos/hanne.jpg",
+    "helene": "photos/helene.jpg",
+    "hilde": "photos/hilde.jpg",
+    "karianne": "photos/karianne.jpg",
+    "marianne": "photos/marianne.jpg",
+    "mette": "photos/mette.jpg"
+  }
+}

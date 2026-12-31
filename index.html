@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKDD i Kent 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: engelsk landsted – British racing green, English rose, gammelt gull, elfenben, med postkasserødt og marineblått som aksenter. */
+:root{
+  --bottle:#0e2f22;      /* bakgrunn: British racing green */
+  --bottle-2:#143b2b;    /* kort */
+  --leaf:#8fb08a;        /* hageblad */
+  --rose:#e8a6b1;        /* English rose */
+  --bubbly:#d9b56c;      /* gammelt gull */
+  --paper:#f5efe0;       /* elfenben */
+  --pillar:#c8102e;      /* postkasserød */
+  --navy:#1d2b4f;        /* marineblå */
+  --muted:#bcc8bc;
+  --line:rgba(217,181,108,.28);
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bottle);color:var(--paper);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  background-image:radial-gradient(1200px 600px at 85% -10%, rgba(232,166,177,.12), transparent 60%),radial-gradient(900px 500px at -10% 30%, rgba(217,181,108,.08), transparent 60%);}
+header.hero::before,nav.top::after{content:"";position:absolute;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--navy) 0 33.3%,var(--paper) 33.3% 66.6%,var(--pillar) 66.6% 100%)}
+header.hero::before{top:0}
+nav.top::after{bottom:-5px;height:3px;opacity:.9}
+a{color:var(--bubbly)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+h3{font-size:1.25rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:64px 0 24px}
+.eyebrow{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:8px}
+.lead{color:var(--muted);max-width:65ch;margin:10px 0 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:24px}
+
+/* Hero */
+header.hero{position:relative;padding:56px 0 36px;overflow:hidden}
+.hero h1{font-size:clamp(2.4rem,7.2vw,5.4rem);font-weight:400;letter-spacing:-.01em;max-width:14ch}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.hero h1 .gold{color:var(--bubbly);font-style:italic}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--paper);background:rgba(255,255,255,.03)}
+.hero-art{position:absolute;right:-30px;top:10px;width:min(46vw,520px);opacity:.95;pointer-events:none}
+@media (max-width:760px){.hero-art{position:relative;right:auto;top:auto;width:100%;max-width:360px;margin:0 auto -10px;display:block}}
+
+/* Countdown */
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px;max-width:640px}
+.cd-cell{background:var(--bottle-2);border:1px solid var(--line);border-radius:18px;padding:16px 10px 12px;text-align:center;position:relative}
+.cd-cell::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(236,217,163,.12);border-radius:13px;pointer-events:none}
+.cd-num{font-family:var(--font-display);font-size:clamp(2rem,6vw,3.2rem);line-height:1;color:var(--bubbly);font-variant-numeric:tabular-nums}
+.cd-lbl{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.cd-note{margin-top:12px;color:var(--muted);font-size:.9rem}
+
+/* Nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(14,47,34,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top ul{list-style:none;margin:0 auto;padding:10px 20px;display:flex;gap:6px;overflow-x:auto;max-width:1120px;scrollbar-width:none}
+nav.top ul::-webkit-scrollbar{display:none}
+nav.top a{display:block;white-space:nowrap;text-decoration:none;color:var(--paper);font-size:.88rem;font-weight:600;padding:7px 14px;border-radius:999px}
+nav.top a:hover{background:rgba(232,166,177,.15);color:var(--rose)}
+
+/* Cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--bottle-2);border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0}
+.card p{margin:.5em 0}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+
+/* Boarding pass */
+.pass{display:grid;grid-template-columns:1fr auto;border-radius:14px;overflow:hidden;background:var(--paper);color:var(--navy);min-width:0}
+.pass-main{padding:12px 16px;min-width:0}
+.pass-stub{background:var(--pillar);color:var(--paper);padding:12px 12px;display:flex;flex-direction:column;justify-content:space-between;border-left:2px dashed rgba(245,239,224,.6);min-width:96px}
+.pass-stub .label{opacity:.85}
+.pass .label{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;opacity:.65;font-weight:700}
+.pass .route{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
+.pass .iata{font-family:var(--font-display);font-size:1.6rem;line-height:1;font-weight:600}
+.pass .city{font-size:.72rem;opacity:.75}
+.pass .plane{flex:1;height:2px;background:repeating-linear-gradient(90deg,#1b2a22 0 6px,transparent 6px 12px);position:relative;min-width:30px}
+.pass .plane svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);padding:0 4px}
+.pass .facts{display:flex;flex-wrap:wrap;gap:6px 14px}
+.pass .facts b{display:block;font-size:.9rem}
+.pass-stub .big{font-family:var(--font-display);font-size:1.05rem;line-height:1.1}
+@media (max-width:520px){.pass{grid-template-columns:1fr}.pass-stub{border-left:0;border-top:2px dashed rgba(59,22,21,.35);flex-direction:row;align-items:center}}
+
+/* Seats */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+.seg button{background:none;border:0;color:var(--paper);font:inherit;font-weight:600;font-size:.88rem;padding:7px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--bubbly);color:#1b2a22}
+.cabin-wrap{overflow-x:auto;margin-top:16px;padding-bottom:6px}
+.cabin{display:inline-grid;grid-auto-flow:column;grid-template-rows:repeat(7,20px);gap:3px;padding:12px 18px;border-radius:60px 24px 24px 60px;background:rgba(246,240,228,.05);border:1px solid var(--line)}
+.seat{width:20px;height:20px;border-radius:5px 5px 3px 3px;background:rgba(246,240,228,.08);font-size:.52rem;font-weight:700;display:grid;place-items:center;color:var(--muted)}
+.seat.aisle{background:none;color:rgba(184,196,182,.6);font-variant-numeric:tabular-nums}
+.seat.taken{background:var(--pillar);color:var(--paper);cursor:help}
+.seat.rowlbl{background:none}
+.seat-table{width:100%;border-collapse:collapse;margin-top:18px}
+.seat-table th,.seat-table td{text-align:left;padding:5px 6px;font-size:.92rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.seat-table th{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.seat-table input{width:64px;padding:4px 8px!important;background:rgba(246,240,228,.06);border:1px solid var(--line);border-radius:10px;color:var(--paper);font:inherit;font-weight:600;padding:6px 8px;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.seat-table input[readonly]{border-color:transparent;background:none}
+.btn{background:var(--bubbly);color:#1b2a22;border:0;border-radius:999px;font:inherit;font-weight:700;padding:10px 20px;cursor:pointer}
+.btn.ghost{background:none;color:var(--bubbly);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.status{font-size:.85rem;color:var(--muted);min-height:1.4em}
+.status.ok{color:var(--leaf)} .status.err{color:var(--rose)}
+
+/* Places */
+.place{display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.place .tag{align-self:flex-start;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:4px 10px}
+.tag.vin{background:rgba(232,166,177,.18);color:var(--rose)}
+.tag.hage{background:rgba(127,167,122,.2);color:#a9cfa3}
+.tag.slott{background:rgba(217,181,108,.18);color:var(--bubbly)}
+.tag.strand{background:rgba(160,196,220,.16);color:#b9d6ea}
+.place .drive{font-size:.82rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.place ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.place .glyph{position:absolute;right:-8px;top:-8px;width:84px;opacity:.16}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{background:none;border:1px solid var(--line);color:var(--paper);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--paper);color:#1b2a22}
+
+/* Program */
+.day{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.day:first-child{border-top:0}
+.day .d{font-family:var(--font-display);font-size:1.5rem;line-height:1.1;color:var(--bubbly)}
+.day .d small{display:block;font-family:var(--font-body);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.day ol{margin:0;padding-left:18px}
+.day li{margin:3px 0}
+@media (max-width:560px){.day{grid-template-columns:1fr;gap:6px}}
+
+/* Lists */
+.restos{display:grid;gap:0}
+.resto{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.resto h3{font-size:1.1rem}
+.resto .addr{font-size:.82rem;color:var(--muted)}
+.resto p{grid-column:1/-1;margin:0;color:var(--muted);font-size:.93rem}
+.todo{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.todo .n{font-family:var(--font-display);color:var(--rose);font-size:1.3rem;line-height:1.2;min-width:1.6em}
+.todo b{display:block}
+.todo span{color:var(--muted);font-size:.92rem}
+
+.remind{display:flex;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(246,240,228,.04);border-left:3px solid var(--rose)}
+.remind.soon{border-left-color:var(--bubbly)}
+.remind.later{border-left-color:var(--leaf)}
+.remind .when{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);min-width:96px;padding-top:3px}
+
+.pack-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.pack h3{font-size:1.05rem;margin-bottom:8px;color:var(--bubbly)}
+.pack label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:.94rem}
+.pack input[type=checkbox]{appearance:none;width:18px;height:18px;border:1.5px solid var(--bubbly);border-radius:50%;margin-top:3px;flex:none;display:grid;place-items:center;cursor:pointer}
+.pack input[type=checkbox]:checked{background:var(--rose);border-color:var(--rose)}
+.pack input[type=checkbox]:checked::after{content:"";width:6px;height:6px;border-radius:50%;background:#3b1615}
+.pack input:checked + span{text-decoration:line-through;color:var(--muted)}
+.progress{height:8px;border-radius:99px;background:rgba(246,240,228,.08);overflow:hidden;margin-top:8px;max-width:420px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--bubbly),var(--rose));width:0;transition:width .3s}
+.add-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.add-row input{flex:1;min-width:180px;background:rgba(246,240,228,.06);border:1px solid var(--line);border-radius:999px;color:var(--paper);font:inherit;padding:9px 16px}
+
+/* People */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:18px}
+.person{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.avatar{position:relative;width:132px;height:132px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,var(--rose),var(--bubbly),var(--leaf),var(--rose))}
+.avatar .in{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bottle-2);display:grid;place-items:center;font-family:var(--font-display);font-size:2.4rem;color:var(--bubbly)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar .leaf{position:absolute;right:-6px;bottom:4px;width:40px}
+.person .name{font-weight:700;line-height:1.3}
+.person .seats{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.person .actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.linkbtn{background:none;border:0;color:var(--bubbly);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:underline;padding:2px}
+
+.stay-form{display:grid;gap:10px;margin-top:12px}
+.stay-form label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;display:grid;gap:4px}
+.stay-form input,.stay-form textarea{background:rgba(246,240,228,.06);border:1px solid var(--line);border-radius:10px;color:var(--paper);font:inherit;padding:8px 10px;text-transform:none;letter-spacing:0;font-weight:500}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0 0}
+dl.kv dt{color:var(--muted);font-size:.85rem}
+dl.kv dd{margin:0;font-weight:600}
+
+footer{padding:60px 0 80px;text-align:center;color:var(--muted);font-size:.85rem}
+footer .toast{font-family:var(--font-display);font-style:italic;font-size:1.6rem;color:var(--rose);display:block;margin-bottom:8px}
+.sources{font-size:.8rem;color:var(--muted);margin-top:18px}
+
+/* ===== Engelsk tema: landsted i Kent. Elfenben med tapetmønster, racing green, marineblått og postkasserødt. ===== */
+:root{--e-bg:#f7f1e3;--e-card:#fffdf7;--e-ink:#1d2b4f;--e-green:#0f3d2a;--e-red:#c8102e;--e-gold:#9c7a2e;--e-rose:#c2697a;--e-muted:#5c6577;--e-line:#d9ccae;
+  --font-display:"Playfair Display", Georgia, "Times New Roman", serif;--font-body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;color-scheme:light}
+body{background-color:var(--e-bg);color:var(--e-ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%230f3d2a' stroke-opacity='.07' stroke-width='1.4'%3E%3Cpath d='M20 40c10-14 24-14 30 0M35 30v24M80 90c10-14 24-14 30 0M95 80v24'/%3E%3C/g%3E%3Cg fill='%23c8102e' fill-opacity='.07'%3E%3Ccircle cx='35' cy='28' r='5'/%3E%3Ccircle cx='95' cy='78' r='5'/%3E%3C/g%3E%3C/svg%3E")}
+a{color:var(--e-red)}
+h1,h2,h3{color:var(--e-green)}
+h2{font-weight:700}
+.eyebrow{color:var(--e-red);font-variant:small-caps;letter-spacing:.14em;font-size:.85rem;text-transform:lowercase}
+.lead,.muted,.cd-note,.place .drive,.place ul,.resto .addr,.resto p,.todo span,dl.kv dt,.person .seats,.remind .when,.status,.sources,footer{color:var(--e-muted)}
+.sec-head h2::after{content:"";display:block;width:64px;height:4px;margin-top:10px;background:linear-gradient(90deg,var(--e-ink) 0 33%,#fff 33% 66%,var(--e-red) 66%);border:1px solid var(--e-ink)}
+/* Hero */
+header.hero{padding:84px 0 40px;background:linear-gradient(180deg,rgba(255,253,247,.0),rgba(255,253,247,.6))}
+header.hero::before{display:none}
+.bunting{position:absolute;top:0;left:0;width:100%;height:80px;display:block}
+.hero h1{color:var(--e-green);font-weight:700}
+.hero h1 em{color:var(--e-red)}
+.hero h1 .gold{color:var(--e-ink)}
+.chip{border:1px solid var(--e-ink);color:var(--e-ink);background:var(--e-card);border-radius:4px;font-weight:600}
+/* Nedtelling som rød telefonkiosk */
+.countdown{max-width:460px;gap:10px}
+.cd-cell{background:#a35d66;border:2px solid #84454e;border-radius:12px 12px 4px 4px;padding:0 0 10px;color:#fff;box-shadow:0 2px 0 #6e3a41}
+.cd-cell::before{inset:auto;content:"";position:static;display:block;height:10px;margin:0 0 8px;background:var(--e-ink);border:0;border-radius:9px 9px 0 0}
+.cd-num{color:#fffdf7;font-size:clamp(1.6rem,4.5vw,2.3rem)}
+.cd-lbl{color:#f6e3e5;font-size:.68rem}
+/* Nav */
+nav.top{background:var(--e-ink);border-bottom:0}
+nav.top::after{background:linear-gradient(90deg,var(--e-red) 0 33.3%,#fff 33.3% 66.6%,var(--e-red) 66.6% 100%);height:4px;bottom:-4px;opacity:1}
+nav.top a{color:#fffdf7}
+nav.top a:hover{background:var(--e-red);color:#fff}
+/* Kort */
+.card{background:var(--e-card);border:1px solid var(--e-line);border-radius:6px;box-shadow:0 0 0 4px var(--e-card),0 0 0 5px var(--e-line),0 8px 20px rgba(29,43,79,.08)}
+.grid{gap:24px}
+/* Fly */
+.pass{background:var(--e-card);color:var(--e-ink);border:1px solid var(--e-line);border-radius:8px;box-shadow:0 6px 16px rgba(29,43,79,.10)}
+.pass .plane svg{background:var(--e-card)}
+.pass-stub{background:var(--e-red);color:#fff}
+.seg{border-color:var(--e-ink)}
+.seg button{color:var(--e-ink)}
+.seg button[aria-pressed="true"]{background:var(--e-ink);color:#fff}
+.cabin{background:#efe7d3;border-color:var(--e-line)}
+.seat{background:#fffdf7;border:1px solid var(--e-line);color:var(--e-muted)}
+.seat.aisle{background:none;border:0;color:var(--e-muted)}
+.seat.taken{background:var(--e-red);border-color:#9e0c24;color:#fff}
+.seat-table th,.seat-table td{border-bottom-color:var(--e-line)}
+.seat-table th{color:var(--e-muted)}
+.seat-table input,.add-row input,.stay-form input,.stay-form textarea{background:#fff;border:1px solid var(--e-line);color:var(--e-ink)}
+.seat-table input[readonly]{background:none;border-color:transparent}
+.btn{background:var(--e-green);color:#fffdf7;border-radius:4px}
+.btn.ghost{background:none;color:var(--e-green);border:1px solid var(--e-green)}
+.status.ok{color:var(--e-green)} .status.err{color:var(--e-red)}
+/* Steder */
+.tag.vin{background:#f6dde2;color:#8e2a3d}
+.tag.hage{background:#dde9d6;color:#2f5d3a}
+.tag.slott{background:#dfe3ee;color:var(--e-ink)}
+.tag.strand{background:#dcebf3;color:#245a78}
+.place .tag{border-radius:3px}
+.place .glyph{opacity:.22}
+.filters button{border-color:var(--e-ink);color:var(--e-ink);border-radius:4px}
+.filters button[aria-pressed="true"]{background:var(--e-ink);color:#fff}
+/* Program og lister */
+.day{border-top-color:var(--e-line)}
+.day .d{color:var(--e-red)}
+.day .d small{color:var(--e-muted)}
+.resto,.todo{border-bottom-color:var(--e-line)}
+.resto h3{color:var(--e-green)}
+.todo .n{color:var(--e-red)}
+.remind{background:var(--e-card);border:1px solid var(--e-line);border-left:5px solid var(--e-red);border-radius:4px}
+.remind.soon{border-left-color:var(--e-ink)}
+.remind.later{border-left-color:var(--e-green)}
+.pack h3{color:var(--e-red)}
+.pack input[type=checkbox]{border-color:var(--e-green);border-radius:3px}
+.pack input[type=checkbox]:checked{background:var(--e-green);border-color:var(--e-green)}
+.pack input[type=checkbox]:checked::after{background:#fff;border-radius:1px}
+.progress{background:#e7dcc4}
+.progress i{background:linear-gradient(90deg,var(--e-ink),var(--e-red))}
+/* Gjengen */
+.avatar{background:conic-gradient(var(--e-ink) 0 120deg,#fffdf7 120deg 240deg,var(--e-red) 240deg 360deg);box-shadow:0 0 0 1px var(--e-ink)}
+.avatar .in{background:var(--e-card);color:var(--e-green)}
+.linkbtn{color:var(--e-red)}
+dl.kv dd{color:var(--e-ink)}
+footer{border-top:6px double var(--e-line);margin-top:40px}
+footer .toast{color:var(--e-red)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:var(--e-red)}
+.hero-art{top:70px;right:0}
+.seat-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.88rem;font-variant-numeric:tabular-nums}
+.seat-legend b{display:inline-block;min-width:2.2em;padding:1px 5px;margin-right:4px;border-radius:3px;background:var(--e-red);color:#fff;font-size:.75rem;text-align:center}
+@media (max-width:760px){.hero-art{top:auto;margin-top:-10px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="uj" viewBox="0 0 60 30"><clipPath id="uj-s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uj-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uj-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uj-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></symbol></defs></svg>
+    <svg class="bunting" viewBox="0 0 1200 70" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 6 Q300.0 66 600 6 M600 6 Q900.0 66 1200 6" fill="none" stroke="#1d2b4f" stroke-width="1.5"/><g transform="translate(37.5 13.0) rotate(9.9)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(112.5 24.3) rotate(7.1)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(187.5 31.8) rotate(4.3)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(262.5 35.5) rotate(1.4)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(337.5 35.5) rotate(-1.4)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(412.5 31.8) rotate(-4.3)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(487.5 24.3) rotate(-7.1)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(562.5 13.0) rotate(-9.9)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(637.5 13.0) rotate(9.9)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(712.5 24.3) rotate(7.1)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(787.5 31.8) rotate(4.3)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(862.5 35.5) rotate(1.4)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(937.5 35.5) rotate(-1.4)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(1012.5 31.8) rotate(-4.3)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(1087.5 24.3) rotate(-7.1)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g><g transform="translate(1162.5 13.0) rotate(-9.9)"><path d="M-26 0 h52" stroke="#1d2b4f" stroke-width="1"/><use href="#uj" x="-26" y="1" width="52" height="26"/><rect x="-26" y="1" width="52" height="26" fill="none" stroke="#1d2b4f" stroke-width=".6"/></g></svg>
+    <svg class="hero-art" viewBox="0 0 520 420" aria-hidden="true"><circle cx="330" cy="215" r="180" fill="#e9dfc7"/><path d="M50 345 Q260 318 505 338 Q522 380 490 412 H80 Q40 392 50 345Z" fill="#6f9a5f"/><path d="M136 352 H514 V396 H136Z" fill="#7fae6c"/><path d="M150 288 V318" stroke="#5a4632" stroke-width="5"/><path d="M128 316 V346" stroke="#5a4632" stroke-width="5"/><path d="M178 318 V348" stroke="#5a4632" stroke-width="5"/><path d="M500 290 V320" stroke="#5a4632" stroke-width="5"/><path d="M512 316 V346" stroke="#5a4632" stroke-width="5"/><circle cx="150" cy="262" r="30" fill="#3f6e45" stroke="#1d2b4f" stroke-width="1.2"/><circle cx="128" cy="296" r="24" fill="#4f7f4f" stroke="#1d2b4f" stroke-width="1.2"/><circle cx="178" cy="300" r="22" fill="#4a7a48" stroke="#1d2b4f" stroke-width="1.2"/><circle cx="500" cy="268" r="26" fill="#3f6e45" stroke="#1d2b4f" stroke-width="1.2"/><circle cx="512" cy="300" r="20" fill="#4f7f4f" stroke="#1d2b4f" stroke-width="1.2"/><path d="M120 352 q0 -20 18 -20 h28 q16 0 16 20Z" fill="#2f5d3a" stroke="#1d2b4f" stroke-width="1.2"/><path d="M486 352 q0 -18 14 -18 h6 q12 0 12 18Z" fill="#2f5d3a" stroke="#1d2b4f" stroke-width="1.2"/><circle cx="132" cy="340" r="3.6" fill="#c8102e" stroke="#7a0b1c" stroke-width=".6"/><circle cx="146" cy="336" r="3.6" fill="#e8a6b1" stroke="#7a0b1c" stroke-width=".6"/><circle cx="160" cy="341" r="3.6" fill="#fffdf7" stroke="#7a0b1c" stroke-width=".6"/><circle cx="172" cy="338" r="3.6" fill="#c8102e" stroke="#7a0b1c" stroke-width=".6"/><circle cx="496" cy="342" r="3.6" fill="#e8a6b1" stroke="#7a0b1c" stroke-width=".6"/><circle cx="508" cy="340" r="3.6" fill="#c8102e" stroke="#7a0b1c" stroke-width=".6"/><rect x="210" y="220" width="240" height="132" fill="#e4dac3" stroke="#1d2b4f" stroke-width="2"/><rect x="212" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="229" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="246" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="263" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="280" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="297" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="314" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="331" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="348" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="365" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="382" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="399" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="416" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="433" y="210" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><path d="M210 300 H450" stroke="#cfc2a4" stroke-width="1.5"/><path d="M210 260 H450" stroke="#cfc2a4" stroke-width="1.5"/><rect x="180" y="180" width="44" height="172" fill="#e4dac3" stroke="#1d2b4f" stroke-width="2"/><rect x="181" y="170" width="9" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="195" y="170" width="9" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="209" y="170" width="9" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><path d="M224 180 V352" stroke="#cfc2a4" stroke-width="6" opacity=".6"/><rect x="199" y="215" width="6" height="22" rx="3" fill="#1d2b4f"/><rect x="199" y="270" width="6" height="22" rx="3" fill="#1d2b4f"/><rect x="440" y="180" width="44" height="172" fill="#e4dac3" stroke="#1d2b4f" stroke-width="2"/><rect x="441" y="170" width="9" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="455" y="170" width="9" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="469" y="170" width="9" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><path d="M484 180 V352" stroke="#cfc2a4" stroke-width="6" opacity=".6"/><rect x="459" y="215" width="6" height="22" rx="3" fill="#1d2b4f"/><rect x="459" y="270" width="6" height="22" rx="3" fill="#1d2b4f"/><rect x="290" y="160" width="80" height="192" fill="#e4dac3" stroke="#1d2b4f" stroke-width="2"/><rect x="291" y="150" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="308" y="150" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="325" y="150" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="342" y="150" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><rect x="359" y="150" width="10" height="10" fill="#e4dac3" stroke="#1d2b4f" stroke-width="1.5"/><path d="M312 352 V310 a18 18 0 0 1 36 0 V352Z" fill="#1d2b4f"/><g stroke="#b08d3c" stroke-width="2"><path d="M318 300 V352 M326 294 V352 M334 293 V352 M342 300 V352 M312 318 H348 M312 334 H348"/></g><rect x="304" y="200" width="10" height="26" rx="5" fill="#1d2b4f"/><rect x="346" y="200" width="10" height="26" rx="5" fill="#1d2b4f"/><rect x="318" y="246" width="24" height="10" fill="#1d2b4f"/><defs><g id="gs"><path d="M0 0 V-40" stroke="#3f6e45" stroke-width="1.6"/><g fill="currentColor"><circle cx="-1.6" cy="-38" r="2.6"/><circle cx="1.6" cy="-33" r="2.6"/><circle cx="-1.6" cy="-28" r="2.5"/><circle cx="1.6" cy="-23" r="2.5"/><circle cx="-1.6" cy="-18" r="2.4"/><circle cx="1.6" cy="-13" r="2.4"/><circle cx="-1.6" cy="-8" r="2.3"/></g></g><g id="gc"><circle r="7" fill="#4a7a48"/><g fill="currentColor"><circle cx="-4" cy="-3" r="2.6"/><circle cx="3" cy="-4" r="2.6"/><circle cx="0" cy="1" r="2.6"/><circle cx="5" cy="2" r="2.6"/><circle cx="-5" cy="3" r="2.6"/></g></g><g id="gl" stroke="#7b6bb0" stroke-width="2.6" stroke-linecap="round"><path d="M-3 0 V-17 M0 0 V-21 M3 0 V-18"/></g></defs><use href="#gs" transform="translate(150 362) scale(1 1.30)" color="#f2c6cf"/><use href="#gs" transform="translate(159 362) scale(1 1.43)" color="#7b6bb0"/><use href="#gs" transform="translate(168 362) scale(1 1.28)" color="#fffdf7"/><use href="#gs" transform="translate(186 362) scale(1 1.19)" color="#5b6fb8"/><use href="#gs" transform="translate(195 362) scale(1 1.45)" color="#5b6fb8"/><use href="#gs" transform="translate(213 362) scale(1 1.25)" color="#fffdf7"/><use href="#gs" transform="translate(249 362) scale(1 1.07)" color="#7b6bb0"/><use href="#gs" transform="translate(276 362) scale(1 1.32)" color="#7b6bb0"/><use href="#gs" transform="translate(285 362) scale(1 1.34)" color="#f2c6cf"/><use href="#gs" transform="translate(294 362) scale(1 1.09)" color="#d36fa0"/><use href="#gs" transform="translate(368 362) scale(1 1.30)" color="#5b6fb8"/><use href="#gs" transform="translate(386 362) scale(1 1.15)" color="#d36fa0"/><use href="#gs" transform="translate(395 362) scale(1 1.30)" color="#5b6fb8"/><use href="#gs" transform="translate(404 362) scale(1 1.43)" color="#f2c6cf"/><use href="#gs" transform="translate(413 362) scale(1 1.06)" color="#5b6fb8"/><use href="#gs" transform="translate(422 362) scale(1 1.47)" color="#5b6fb8"/><use href="#gs" transform="translate(431 362) scale(1 1.49)" color="#f2c6cf"/><use href="#gs" transform="translate(440 362) scale(1 1.30)" color="#7b6bb0"/><use href="#gs" transform="translate(458 362) scale(1 1.09)" color="#d36fa0"/><use href="#gs" transform="translate(467 362) scale(1 1.23)" color="#5b6fb8"/><use href="#gs" transform="translate(476 362) scale(1 1.37)" color="#5b6fb8"/><use href="#gs" transform="translate(485 362) scale(1 1.41)" color="#7b6bb0"/><use href="#gs" transform="translate(503 362) scale(1 1.28)" color="#7b6bb0"/><ellipse cx="140" cy="364" rx="16" ry="11" fill="#356b3f" stroke="#1d2b4f"/><circle cx="134" cy="356" r="3.4" fill="#f2c6cf"/><circle cx="146" cy="360" r="3.4" fill="#fffdf7"/><circle cx="134" cy="358" r="3.4" fill="#c8102e"/><ellipse cx="163" cy="364" rx="19" ry="11" fill="#2f5d3a" stroke="#1d2b4f"/><circle cx="162" cy="360" r="3.4" fill="#e8a6b1"/><circle cx="172" cy="365" r="3.4" fill="#c8102e"/><ellipse cx="185" cy="364" rx="19" ry="14" fill="#4a7a48" stroke="#1d2b4f"/><circle cx="172" cy="359" r="3.4" fill="#c8102e"/><circle cx="170" cy="365" r="3.4" fill="#e8a6b1"/><ellipse cx="207" cy="364" rx="15" ry="12" fill="#356b3f" stroke="#1d2b4f"/><circle cx="214" cy="358" r="3.4" fill="#f2c6cf"/><circle cx="201" cy="366" r="3.4" fill="#f2c6cf"/><circle cx="205" cy="359" r="3.4" fill="#e8a6b1"/><circle cx="202" cy="358" r="3.4" fill="#e8a6b1"/><ellipse cx="232" cy="364" rx="18" ry="14" fill="#3f6e45" stroke="#1d2b4f"/><circle cx="231" cy="356" r="3.4" fill="#c8102e"/><circle cx="221" cy="356" r="3.4" fill="#c8102e"/><circle cx="225" cy="367" r="3.4" fill="#fffdf7"/><ellipse cx="257" cy="364" rx="16" ry="14" fill="#4a7a48" stroke="#1d2b4f"/><circle cx="254" cy="364" r="3.4" fill="#f2c6cf"/><circle cx="268" cy="357" r="3.4" fill="#e8a6b1"/><circle cx="252" cy="363" r="3.4" fill="#e8a6b1"/><circle cx="253" cy="359" r="3.4" fill="#c8102e"/><ellipse cx="278" cy="364" rx="18" ry="11" fill="#2f5d3a" stroke="#1d2b4f"/><circle cx="278" cy="359" r="3.4" fill="#f2c6cf"/><circle cx="265" cy="358" r="3.4" fill="#c8102e"/><circle cx="275" cy="364" r="3.4" fill="#fffdf7"/><ellipse cx="365" cy="364" rx="14" ry="13" fill="#356b3f" stroke="#1d2b4f"/><circle cx="373" cy="356" r="3.4" fill="#e8a6b1"/><circle cx="370" cy="361" r="3.4" fill="#c8102e"/><circle cx="356" cy="356" r="3.4" fill="#fffdf7"/><circle cx="370" cy="357" r="3.4" fill="#c8102e"/><ellipse cx="390" cy="364" rx="15" ry="12" fill="#4a7a48" stroke="#1d2b4f"/><circle cx="393" cy="364" r="3.4" fill="#c8102e"/><circle cx="380" cy="367" r="3.4" fill="#fffdf7"/><ellipse cx="415" cy="364" rx="18" ry="13" fill="#3f6e45" stroke="#1d2b4f"/><circle cx="422" cy="363" r="3.4" fill="#c8102e"/><circle cx="428" cy="362" r="3.4" fill="#c8102e"/><circle cx="428" cy="363" r="3.4" fill="#c8102e"/><ellipse cx="439" cy="364" rx="13" ry="14" fill="#356b3f" stroke="#1d2b4f"/><circle cx="432" cy="357" r="3.4" fill="#c8102e"/><circle cx="433" cy="360" r="3.4" fill="#c8102e"/><circle cx="440" cy="362" r="3.4" fill="#f2c6cf"/><circle cx="444" cy="363" r="3.4" fill="#f2c6cf"/><ellipse cx="465" cy="364" rx="17" ry="11" fill="#2f5d3a" stroke="#1d2b4f"/><circle cx="467" cy="356" r="3.4" fill="#c8102e"/><circle cx="474" cy="357" r="3.4" fill="#e8a6b1"/><circle cx="476" cy="365" r="3.4" fill="#f2c6cf"/><ellipse cx="490" cy="364" rx="16" ry="11" fill="#4a7a48" stroke="#1d2b4f"/><circle cx="482" cy="366" r="3.4" fill="#fffdf7"/><circle cx="494" cy="358" r="3.4" fill="#e8a6b1"/><circle cx="499" cy="363" r="3.4" fill="#fffdf7"/><use href="#gc" x="142" y="384" color="#fffdf7"/><use href="#gc" x="155" y="384" color="#e8a6b1"/><use href="#gc" x="168" y="384" color="#e8a6b1"/><use href="#gc" x="179" y="384" color="#d36fa0"/><use href="#gl" x="191" y="394"/><use href="#gc" x="202" y="384" color="#c8102e"/><use href="#gc" x="212" y="384" color="#fffdf7"/><use href="#gl" x="223" y="394"/><use href="#gl" x="236" y="394"/><use href="#gc" x="247" y="384" color="#f6d36b"/><use href="#gc" x="261" y="384" color="#fffdf7"/><use href="#gc" x="275" y="384" color="#c8102e"/><use href="#gl" x="285" y="394"/><use href="#gl" x="373" y="394"/><use href="#gc" x="384" y="384" color="#e8a6b1"/><use href="#gc" x="394" y="384" color="#fffdf7"/><use href="#gc" x="405" y="384" color="#c8102e"/><use href="#gc" x="415" y="384" color="#f2c6cf"/><use href="#gc" x="429" y="384" color="#fffdf7"/><use href="#gc" x="439" y="384" color="#e8a6b1"/><use href="#gl" x="452" y="394"/><use href="#gc" x="462" y="384" color="#d36fa0"/><use href="#gl" x="472" y="394"/><use href="#gc" x="484" y="384" color="#d36fa0"/><use href="#gc" x="498" y="384" color="#e8a6b1"/><use href="#gc" x="511" y="384" color="#f2c6cf"/><path d="M312 352 H348 L356 396 H304Z" fill="#e7dcc0" stroke="#cfc2a4" stroke-width="1"/><path d="M330 150 V66" stroke="#1d2b4f" stroke-width="2.5"/><circle cx="330" cy="64" r="3" fill="#b08d3c"/><path d="M331 68 L423 69.5 L405 81.0 L423 92.5 L331 94Z" fill="#c8102e" stroke="#1d2b4f" stroke-width="1.2" stroke-linejoin="round"/><path d="M331 81.0 H401" stroke="#d9b56c" stroke-width="3.7"/><path d="M202 170 V128" stroke="#1d2b4f" stroke-width="2"/><path d="M203 129 L247 130.5 L238 136.0 L247 141.5 L203 143Z" fill="#1d2b4f" stroke="#1d2b4f" stroke-width="1.2" stroke-linejoin="round"/><path d="M203 136.0 H234" stroke="#fffdf7" stroke-width="2.0"/><path d="M462 170 V128" stroke="#1d2b4f" stroke-width="2"/><path d="M463 129 L507 130.5 L498 136.0 L507 141.5 L463 143Z" fill="#1d2b4f" stroke="#1d2b4f" stroke-width="1.2" stroke-linejoin="round"/><path d="M463 136.0 H494" stroke="#fffdf7" stroke-width="2.0"/><path d="M40 392 H515 Q520 406 512 420 H52 Q36 406 40 392Z" fill="#7fae6c"/><path d="M60 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M96 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M132 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M168 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M204 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M240 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M276 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M312 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M348 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M384 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M420 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M456 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M492 393 h18 l6 27 h-18z" fill="#6f9a5f" opacity=".55"/><path d="M304 396 H356 L372 420 H288Z" fill="#e7dcc0" stroke="#cfc2a4" stroke-width="1"/><path d="M273 404 L282 366 L291 404Z" fill="#2f5d3a" stroke="#1d2b4f" stroke-width="1.2"/><rect x="275" y="404" width="14" height="10" fill="#a8442f" stroke="#1d2b4f" stroke-width="1"/><path d="M369 404 L378 366 L387 404Z" fill="#2f5d3a" stroke="#1d2b4f" stroke-width="1.2"/><rect x="371" y="404" width="14" height="10" fill="#a8442f" stroke="#1d2b4f" stroke-width="1"/><path d="M170 414 q0 -12 10 -12 h80 q10 0 10 12Z" fill="#3f6e45"/><path d="M174 414 V400" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M176 414 V395" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M178 414 V397" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M185 414 V400" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M187 414 V400" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M189 414 V397" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M199 414 V396" stroke="#3f6e45" stroke-width="1.5"/><circle cx="197.4" cy="398" r="2.3" fill="#d36fa0"/><circle cx="200.6" cy="402" r="2.3" fill="#d36fa0"/><circle cx="197.4" cy="406" r="2.3" fill="#d36fa0"/><circle cx="200.6" cy="410" r="2.3" fill="#d36fa0"/><circle cx="208" cy="404" r="4.2" fill="#fffdf7" stroke="#7a0b1c" stroke-width=".6"/><path d="M217 414 V392" stroke="#3f6e45" stroke-width="1.5"/><circle cx="215.4" cy="394" r="2.3" fill="#d36fa0"/><circle cx="218.6" cy="398" r="2.3" fill="#d36fa0"/><circle cx="215.4" cy="402" r="2.3" fill="#d36fa0"/><circle cx="218.6" cy="406" r="2.3" fill="#d36fa0"/><path d="M226 414 V396" stroke="#3f6e45" stroke-width="1.5"/><circle cx="224.4" cy="398" r="2.3" fill="#d36fa0"/><circle cx="227.6" cy="402" r="2.3" fill="#d36fa0"/><circle cx="224.4" cy="406" r="2.3" fill="#d36fa0"/><circle cx="227.6" cy="410" r="2.3" fill="#d36fa0"/><path d="M236 414 V393" stroke="#3f6e45" stroke-width="1.5"/><circle cx="234.4" cy="395" r="2.3" fill="#d36fa0"/><circle cx="237.6" cy="399" r="2.3" fill="#d36fa0"/><circle cx="234.4" cy="403" r="2.3" fill="#d36fa0"/><circle cx="237.6" cy="407" r="2.3" fill="#d36fa0"/><path d="M243 414 V395" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M245 414 V395" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M247 414 V398" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M253 414 V391" stroke="#3f6e45" stroke-width="1.5"/><circle cx="251.4" cy="393" r="2.3" fill="#d36fa0"/><circle cx="254.6" cy="397" r="2.3" fill="#d36fa0"/><circle cx="251.4" cy="401" r="2.3" fill="#d36fa0"/><circle cx="254.6" cy="405" r="2.3" fill="#d36fa0"/><circle cx="264" cy="403" r="4.2" fill="#e8a6b1" stroke="#7a0b1c" stroke-width=".6"/><path d="M390 414 q0 -12 10 -12 h96 q10 0 10 12Z" fill="#3f6e45"/><path d="M394 414 V396" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M396 414 V398" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M398 414 V400" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><circle cx="406" cy="406" r="4.2" fill="#fffdf7" stroke="#7a0b1c" stroke-width=".6"/><circle cx="415" cy="405" r="4.2" fill="#fffdf7" stroke="#7a0b1c" stroke-width=".6"/><path d="M424 414 V398" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M426 414 V398" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M428 414 V400" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M432 414 V395" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M434 414 V398" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M436 414 V396" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><circle cx="446" cy="403" r="4.2" fill="#fffdf7" stroke="#7a0b1c" stroke-width=".6"/><path d="M453 414 V399" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M455 414 V395" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M457 414 V395" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M464 414 V398" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M466 414 V397" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M468 414 V395" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M476 414 V396" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M478 414 V399" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M480 414 V398" stroke="#7b6bb0" stroke-width="2.4" stroke-linecap="round"/><path d="M486 414 V393" stroke="#3f6e45" stroke-width="1.5"/><circle cx="484.4" cy="395" r="2.3" fill="#d36fa0"/><circle cx="487.6" cy="399" r="2.3" fill="#d36fa0"/><circle cx="484.4" cy="403" r="2.3" fill="#d36fa0"/><circle cx="487.6" cy="407" r="2.3" fill="#d36fa0"/><path d="M496 414 V393" stroke="#3f6e45" stroke-width="1.5"/><circle cx="494.4" cy="395" r="2.3" fill="#d36fa0"/><circle cx="497.6" cy="399" r="2.3" fill="#d36fa0"/><circle cx="494.4" cy="403" r="2.3" fill="#d36fa0"/><circle cx="497.6" cy="407" r="2.3" fill="#d36fa0"/><g transform="translate(46 220)"><path d="M23 0 H37 V34 C37 58 60 70 60 104 V178 C60 183 56 186 51 186 H9 C4 186 0 183 0 178 V104 C0 70 23 58 23 34 Z" fill="#12301f" stroke="#1d2b4f" stroke-width="2"/><path d="M21 -6 H39 V34 C39 48 45 58 51 68 Q30 76 9 68 C15 58 21 48 21 34 Z" fill="#c9a24a" stroke="#1d2b4f" stroke-width="1.2"/><rect x="20" y="-12" width="20" height="8" rx="3" fill="#b08d3c" stroke="#1d2b4f" stroke-width="1"/><path d="M21 4 H39" stroke="#9c7a2e" stroke-width="1.2"/><path d="M25 12 V50" stroke="#f1dc9c" stroke-width="2" opacity=".7" stroke-linecap="round"/><path d="M8 110 V172" stroke="#ffffff" stroke-opacity=".14" stroke-width="3.5" stroke-linecap="round"/><path d="M6 120 Q30 108 54 120 V166 H6 Z" fill="#fffdf7" stroke="#c9a24a" stroke-width="1.5"/><text x="30" y="133" text-anchor="middle" font-family="Georgia,serif" font-size="7" letter-spacing="1.4" fill="#1d2b4f">ENGLISH</text><text x="30" y="144" text-anchor="middle" font-family="Georgia,serif" font-size="6" font-style="italic" fill="#1d2b4f">Sparkling Wine</text><path d="M16 149 h28" stroke="#c9a24a" stroke-width="1"/><text x="30" y="159" text-anchor="middle" font-family="Georgia,serif" font-size="5.4" letter-spacing="1.4" fill="#9c7a2e">KENT</text></g><g transform="translate(126 252)"><path d="M0 0 h24 c0 58 -4 76 -12 76 c-8 0 -12 -18 -12 -76 z" fill="rgba(255,253,247,.75)" stroke="#1d2b4f" stroke-width="2"/><path d="M2 14 h20 c-1 44 -4 58 -10 58 c-6 0 -9 -14 -10 -58 z" fill="#e3c27a"/><g fill="#fffdf7"><circle cx="9" cy="58" r="1.6"/><circle cx="14" cy="44" r="1.4"/><circle cx="10" cy="30" r="1.3"/><circle cx="15" cy="22" r="1.1"/></g><path d="M12 76 v58 M0 136 h24" stroke="#1d2b4f" stroke-width="2.5" stroke-linecap="round"/></g></svg>
+
+    <div class="eyebrow">Kent &amp; East Sussex · 20.–23. mai 2027</div>
+    <h1>SKDD drikker <em>vin</em> i Kents <span class="gold">vakre hager</span></h1>
+    <div class="meta">
+      <span class="chip">8 venninner</span>
+      <span class="chip">Base: Rye</span>
+      <span class="chip">2 vingårder · 2 hager · 3 slott · 1 strand</span>
+    </div>
+
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div class="cd-cell"><div class="cd-num" id="cd-d">–</div><div class="cd-lbl">dager</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-h">–</div><div class="cd-lbl">timer</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-m">–</div><div class="cd-lbl">minutter</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-s">–</div><div class="cd-lbl">sekunder</div></div>
+    </div>
+    <div class="cd-note" id="cd-note">til flyet letter fra Gardermoen torsdag 20.05.2027 kl. 07:10</div>
+  </div>
+</header>
+
+<nav class="top" aria-label="Seksjoner">
+  <ul>
+    <li><a href="#rye">Rye</a></li>
+    <li><a href="#program">Program</a></li>
+    <li><a href="#steder">Steder</a></li>
+    <li><a href="#mat">Restauranter</a></li>
+    <li><a href="#fly">Fly og seter</a></li>
+    <li><a href="#husk">Husk!</a></li>
+    <li><a href="#pakk">Pakkeliste</a></li>
+    <li><a href="#gjengen">Gjengen</a></li>
+  </ul>
+</nav>
+
+<main>
+<!-- RYE -->
+<section id="rye">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <div class="eyebrow">Basen vår · East Sussex</div>
+      <h2>Rye</h2>
+      <p class="lead">En liten middelalderby på en høyde over myrene ved Rye Bay, med brosteinsgater, gamle vertshus og antikvariater. Kort vei til både vingårdene i Kent og stranden i Camber.</p>
+    </div></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Der vi bor</h3>
+        <div id="stay-view"></div>
+        <form class="stay-form" id="stay-form" hidden>
+          <label for="stay-name">Navn på stedet<input id="stay-name" maxlength="120"></label>
+          <label for="stay-addr">Adresse<input id="stay-addr" maxlength="200"></label>
+          <label for="stay-in">Innsjekk<input id="stay-in" maxlength="80" placeholder="f.eks. 20.05 fra kl. 15:00"></label>
+          <label for="stay-out">Utsjekk<input id="stay-out" maxlength="80" placeholder="f.eks. 23.05 innen kl. 10:00"></label>
+          <label for="stay-notes">Notater (kode, parkering, kontakt)<textarea id="stay-notes" rows="3" maxlength="600"></textarea></label>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <button class="btn" type="submit">Lagre</button>
+            <button class="btn ghost" type="button" id="stay-cancel">Avbryt</button>
+            <span class="status" id="stay-status"></span>
+          </div>
+        </form>
+        <p class="small muted" style="margin-top:14px">Fra Gatwick til Rye: ca. 1 t 30 min med bil, ca. 100 km. Med tog går det via Ashford International.</p>
+      </div>
+      <div class="card">
+        <h3>Ting å gjøre i Rye</h3>
+        <div class="todo"><div class="n">1</div><div><b>Mermaid Street</b><span>Den mest fotograferte brosteinsgaten i byen, med bindingsverkshus og det gamle vertshuset The Mermaid Inn.</span></div></div>
+        <div class="todo"><div class="n">2</div><div><b>Tårnet i St Mary's Church</b><span>Klatre opp for utsikt over takene, myrene og helt ut til havet.</span></div></div>
+        <div class="todo"><div class="n">3</div><div><b>Ypres Tower</b><span>Middelaldertårn med lite museum (Rye Castle Museum) og utsikt over Rye Harbour.</span></div></div>
+        <div class="todo"><div class="n">4</div><div><b>Lamb House</b><span>Georgiansk hus med hage der forfatteren Henry James bodde. Drives av National Trust.</span></div></div>
+        <div class="todo"><div class="n">5</div><div><b>Antikk, bøker og interiør</b><span>Gå High Street, The Mint og Strand Quay for antikvariater, interiørbutikker og vinbarer.</span></div></div>
+        <div class="todo"><div class="n">6</div><div><b>Rye Harbour Nature Reserve</b><span>Flatt og vakkert naturreservat ved kysten, fint til en morgentur.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section id="program">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <div class="eyebrow">Forslag · kan endres</div>
+      <h2>Programmet</h2>
+      <p class="lead">Et forslag som samler stedene logisk geografisk. Det forutsetter bil eller minibuss. Leeds Castle ligger på veien mot Gatwick, derfor passer det på hjemreisedagen.</p>
+    </div></div>
+    <div class="card">
+      <div class="day"><div class="d">Torsdag<small>20.05 · ankomst</small></div><ol>
+        <li>07:10 avgang Gardermoen, landing Gatwick om morgenen</li>
+        <li>Hente leiebil/minibuss, kjøre til Rye (ca. 1 t 30 min)</li>
+        <li>Lunsj og første runde i Rye: Mermaid Street og St Mary's</li>
+        <li>Middag i Rye: The Union eller Landgate Bistro</li>
+      </ol></div>
+      <div class="day"><div class="d">Fredag<small>21.05 · hager og bobler</small></div><ol>
+        <li>Morgen: tur rundt Sissinghurst Estate (eiendommen åpner før hagen)</li>
+        <li>Sissinghurst Castle Garden når hagen åpner, klatre i tårnet</li>
+        <li>Ettermiddag: omvisning og smaking på Chapel Down i Tenterden</li>
+        <li>Middag i Rye</li>
+      </ol></div>
+      <div class="day"><div class="d">Lørdag<small>22.05 · slott og strand</small></div><ol>
+        <li>Morgen: Bodiam Castle</li>
+        <li>Estate Tour med lunsj på Gusbourne i Appledore (ca. kl. 11–15)</li>
+        <li>Solnedgang og bobler på Camber Sands</li>
+        <li>Siste middag i Rye</li>
+      </ol></div>
+      <div class="day"><div class="d">Søndag<small>23.05 · hjemreise</small></div><ol>
+        <li>Utsjekk, kjøre mot Leeds Castle (ca. 1 t)</li>
+        <li>Leeds Castle og hagene om formiddagen</li>
+        <li>Kjøre til Gatwick (ca. 1 t), levere bil, være på flyplassen senest 14:25</li>
+        <li>16:25 avgang, 19:30 landing på Gardermoen</li>
+      </ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEDER -->
+<section id="steder">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Vingårder · hager · slott · strand</div>
+        <h2>Stedene vi skal besøke</h2>
+        <p class="lead">Kjøretider er omtrentlige, regnet fra Rye. Priser og åpningstider endrer seg, så sjekk lenkene før vi bestiller.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer steder">
+        <button type="button" data-f="alle" aria-pressed="true">Alle</button>
+        <button type="button" data-f="vin" aria-pressed="false">Vingårder</button>
+        <button type="button" data-f="hage" aria-pressed="false">Hager</button>
+        <button type="button" data-f="slott" aria-pressed="false">Slott</button>
+        <button type="button" data-f="strand" aria-pressed="false">Strand</button>
+      </div>
+    </div>
+    <div class="grid g3" id="places"></div>
+  </div>
+</section>
+
+<!-- MAT -->
+<section id="mat">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <div class="eyebrow">Spise og drikke i Rye</div>
+      <h2>Anbefalte restauranter</h2>
+      <p class="lead">Åtte personer en fredag eller lørdag i mai krever bordbestilling i god tid. Ring gjerne, mange små steder har få store bord.</p>
+    </div></div>
+    <div class="grid g2">
+      <div class="card restos" id="restos-a"></div>
+      <div class="card restos" id="restos-b"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLY -->
+<section id="fly">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Norwegian · Oslo ⇄ London Gatwick</div>
+        <h2 style="font-size:clamp(1.5rem,3vw,1.9rem)">Flyruten</h2>
+        <p class="lead">Storbritannia er én time bak Norge. Tidene under er lokal tid på avgangsstedet.</p>
+      </div>
+    </div>
+    <div class="grid" style="max-width:860px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+      <article class="pass" aria-label="Utreise">
+        <div class="pass-main">
+          <div class="label">Utreise · torsdag 20.05.2027</div>
+          <div class="route">
+            <div><div class="iata">OSL</div><div class="city">Oslo Gardermoen</div></div>
+            <div class="plane"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1b2a22" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>
+            <div style="text-align:right"><div class="iata">LGW</div><div class="city">London Gatwick</div></div>
+          </div>
+          <div class="facts">
+            <div><span class="label">Avgang</span><b>07:10</b></div>
+            <div><span class="label">Ankomst (beregnet)</span><b>ca. 08:15 UK</b></div>
+            <div><span class="label">Oppmøte</span><b>senest 05:10</b></div>
+          </div>
+        </div>
+        <div class="pass-stub"><div class="label">Flyselskap</div><div class="big">Norwegian</div><div class="label">Seter: se under</div></div>
+      </article>
+      <article class="pass" aria-label="Retur">
+        <div class="pass-main">
+          <div class="label">Retur · søndag 23.05.2027</div>
+          <div class="route">
+            <div><div class="iata">LGW</div><div class="city">London Gatwick</div></div>
+            <div class="plane"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1b2a22" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>
+            <div style="text-align:right"><div class="iata">OSL</div><div class="city">Oslo Gardermoen</div></div>
+          </div>
+          <div class="facts">
+            <div><span class="label">Avgang</span><b>16:25 UK</b></div>
+            <div><span class="label">Landing</span><b>19:30 Oslo</b></div>
+            <div><span class="label">Oppmøte</span><b>senest 14:25</b></div>
+          </div>
+        </div>
+        <div class="pass-stub"><div class="label">Flyselskap</div><div class="big">Norwegian</div><div class="label">Seter: se under</div></div>
+      </article>
+    </div>
+    <p class="small muted" style="margin-top:10px">Ankomsttiden på utreisen er regnet ut fra returens flytid (ca. 2 timer). Sjekk billetten for nøyaktig tid. Oppmøte to timer før er et forslag.</p>
+
+    <div class="card" style="margin-top:18px;max-width:860px">
+      <div class="sec-head" style="margin-bottom:6px">
+        <div>
+          <h3>Setevalg</h3>
+          <p class="muted small" style="margin:4px 0 0" id="seat-hint">Skriv inn sete, f.eks. 12A. Kartet viser hvor alle sitter.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Velg strekning">
+          <button type="button" id="leg-out" aria-pressed="true">Utreise 20.05</button>
+          <button type="button" id="leg-home" aria-pressed="false">Retur 23.05</button>
+        </div>
+      </div>
+      <div class="cabin-wrap"><div class="cabin" id="cabin" aria-label="Forenklet setekart"></div></div>
+      <p class="small muted" style="margin:6px 0 0">Forenklet kart med seks seter per rad (A–F). Flyet kan ha et annet antall rader.</p>
+      <div id="seat-legend" class="seat-legend"></div>
+      <div id="seat-editor" hidden>
+      <div style="overflow-x:auto">
+      <table class="seat-table">
+        <thead><tr><th>Deltaker</th><th>Utreise</th><th>Retur</th></tr></thead>
+        <tbody id="seat-rows"></tbody>
+      </table>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap">
+        <button class="btn" id="save-seats" type="button">Lagre setevalg</button>
+        <span class="status" id="seat-status"></span>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HUSK -->
+<section id="husk">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <div class="eyebrow">Påminnelser</div>
+      <h2>Husk!</h2>
+      <p class="lead" id="husk-lead">Sortert etter når det bør gjøres.</p>
+    </div></div>
+    <div class="grid" id="reminders"></div>
+  </div>
+</section>
+
+<!-- PAKK -->
+<section id="pakk">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Din egen liste · lagres på denne enheten</div>
+        <h2>Pakkeliste</h2>
+        <p class="lead">Kryss av mens du pakker. Haken lagres bare i nettleseren din, så hver av oss har sin egen liste.</p>
+        <div class="progress" aria-hidden="true"><i id="pack-bar"></i></div>
+        <div class="small muted" id="pack-count" style="margin-top:6px"></div>
+      </div>
+      <button class="btn ghost" type="button" id="pack-reset">Nullstill haker</button>
+    </div>
+    <div class="card">
+      <div class="pack-cols" id="pack"></div>
+      <form class="add-row" id="pack-add">
+        <label for="pack-new" class="small muted" style="width:100%">Legg til noe eget</label>
+        <input id="pack-new" maxlength="80" placeholder="f.eks. solhatt">
+        <button class="btn" type="submit">Legg til</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- GJENGEN -->
+<section id="gjengen">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <div class="eyebrow">Turdeltakerne</div>
+      <h2>Gjengen</h2>
+      <p class="lead" id="people-lead">Trykk på et bilde for å laste opp et nytt.</p>
+    </div></div>
+    <div class="people" id="people"></div>
+    <input type="file" id="photo-input" accept="image/*" hidden>
+    <div class="status" id="photo-status" style="margin-top:12px"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="toast">Cheers, skål og velkommen til Kent!</span>
+  SKDD · Rye 20.–23. mai 2027
+  <div class="sources wrap">Kilder: chapeldown.com, gusbourne.com, nationaltrust.org.uk (Sissinghurst, Bodiam), leeds-castle.com, Good Food Guide, SquareMeal, gov.uk/eta. Sjekket november 2026.</div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const PEOPLE = [
+  ["caroline","Caroline Malme"],["hanne","Hanne Ringen"],
+  ["hilde","Hilde Kathrine Gram Skjærseth"],["mette","Mette Syrstad"],["karianne","Karianne Tandberg"],
+  ["marianne","Marianne Mellem"],["helene","Helene Brandal"],["birgitte","Birgitte Øgrey"]
+].map(([id,name])=>({id,name,initials:name.split(" ").filter(Boolean).map((w,i,a)=>i===0||i===a.length-1?w[0]:"").join("")}));
+
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Nedtelling ---------- */
+const DEPART = new Date("2027-05-20T07:10:00+02:00").getTime();
+const HOME = new Date("2027-05-23T19:30:00+02:00").getTime();
+function tick(){
+  const now = Date.now();
+  let diff = DEPART-now;
+  if(diff<=0){
+    ["d","h","m","s"].forEach(k=>$("#cd-"+k).textContent="0");
+    $("#cd-note").textContent = now<HOME ? "Vi er på tur! Skål fra Kent." : "Takk for turen! Når drar vi igjen?";
+    return;
+  }
+  const d=Math.floor(diff/864e5); diff-=d*864e5;
+  const h=Math.floor(diff/36e5); diff-=h*36e5;
+  const m=Math.floor(diff/6e4); diff-=m*6e4;
+  const s=Math.floor(diff/1e3);
+  $("#cd-d").textContent=d; $("#cd-h").textContent=String(h).padStart(2,"0");
+  $("#cd-m").textContent=String(m).padStart(2,"0"); $("#cd-s").textContent=String(s).padStart(2,"0");
+}
+tick(); setInterval(tick,1000);
+
+/* ---------- Delt tilstand ---------- */
+const state = { seats:{}, photos:{}, stay:{}, canWrite:true, isOwner:false, db:null };
+const LOCAL = !0; // fallback-lagring
+function seatOf(id,leg){ return ((state.seats[id]||{})[leg]||"").toUpperCase(); }
+
+/* ---------- Setekart ---------- */
+let leg = "out";
+const ROWS = 32, COLS=["A","B","C","","D","E","F"];
+function renderCabin(){
+  const taken = {};
+  PEOPLE.forEach(p=>{const s=seatOf(p.id,leg); if(s) taken[s]=(taken[s]?taken[s]+", ":"")+p.name;});
+  let html="";
+  for(let r=1;r<=ROWS;r++){
+    COLS.forEach(c=>{
+      if(!c){ html+=`<div class="seat aisle">${r}</div>`; return; }
+      const k=r+c, who=taken[k];
+      if(who){ const ini=PEOPLE.filter(p=>seatOf(p.id,leg)===k).map(p=>p.initials).join("/"); html+=`<div class="seat taken" title="${esc(k)}: ${esc(who)}">${esc(ini.slice(0,3))}</div>`; }
+      else html+=`<div class="seat" aria-hidden="true"></div>`;
+    });
+  }
+  $("#cabin").innerHTML=html;
+  const withSeat=PEOPLE.filter(p=>seatOf(p.id,leg));
+  $("#seat-legend").innerHTML = withSeat.length ? withSeat.map(p=>`<span><b>${esc(p.initials)}</b> ${esc(p.name.split(" ")[0])} ${esc(seatOf(p.id,leg))}</span>`).join("") : `<span class="muted">Ingen seter er lagt inn for denne strekningen ennå.</span>`;
+  const unknown = PEOPLE.filter(p=>{const s=seatOf(p.id,leg); if(!s) return false; const m=s.match(/^(\d+)([A-F])$/); return !m||+m[1]>ROWS;});
+  $("#seat-hint").textContent = unknown.length ? `Ikke vist i kartet: ${unknown.map(p=>p.name.split(" ")[0]+" ("+seatOf(p.id,leg)+")").join(", ")}` : (state.isOwner ? "Skriv inn sete, f.eks. 12A. Kartet viser hvor alle sitter." : "Kartet viser hvor alle sitter.");
+}
+function renderSeatRows(){
+  const ro = state.canWrite ? "" : " readonly";
+  $("#seat-rows").innerHTML = PEOPLE.map(p=>`<tr><td>${esc(p.name)}</td>
+    <td><input id="seat-${p.id}-out" aria-label="Sete utreise for ${esc(p.name)}" maxlength="4" value="${esc(seatOf(p.id,"out"))}"${ro}></td>
+    <td><input id="seat-${p.id}-home" aria-label="Sete retur for ${esc(p.name)}" maxlength="4" value="${esc(seatOf(p.id,"home"))}"${ro}></td></tr>`).join("");
+  $("#save-seats").hidden = !state.canWrite;
+  $("#seat-editor").hidden = !(state.isOwner && state.canWrite);
+}
+$("#seat-rows").addEventListener("input",e=>{
+  const m=e.target.id.match(/^seat-(\w+)-(out|home)$/); if(!m) return;
+  e.target.value=e.target.value.toUpperCase().replace(/[^0-9A-Z]/g,"");
+  $("#seat-status").textContent="Ikke lagret ennå"; $("#seat-status").className="status";
+});
+function readSeatInputs(){
+  const out={}; PEOPLE.forEach(p=>{ out[p.id]={out:$("#seat-"+p.id+"-out").value.trim().toUpperCase(),home:$("#seat-"+p.id+"-home").value.trim().toUpperCase()}; }); return out;
+}
+["out","home"].forEach(l=>$("#leg-"+l).addEventListener("click",()=>{leg=l;$("#leg-out").setAttribute("aria-pressed",l==="out");$("#leg-home").setAttribute("aria-pressed",l==="home");renderCabin();}));
+$("#save-seats").addEventListener("click",async()=>{
+  const next=readSeatInputs(); const st=$("#seat-status"); const btn=$("#save-seats");
+  btn.disabled=true; st.textContent="Lagrer …"; st.className="status";
+  try{ await save("trip/seats",{seats:next}); state.seats=next; renderCabin(); renderPeople(); st.textContent="Lagret"; st.className="status ok"; }
+  catch(e){ st.textContent=errText(e); st.className="status err"; }
+  btn.disabled=false;
+});
+
+/* ---------- Overnatting ---------- */
+function renderStay(){
+  const s=state.stay||{}; const has = s.name||s.addr||s.in||s.out||s.notes;
+  let html = has ? `<dl class="kv">
+    ${s.name?`<dt>Sted</dt><dd>${esc(s.name)}</dd>`:""}
+    ${s.addr?`<dt>Adresse</dt><dd>${esc(s.addr)}</dd>`:""}
+    ${s.in?`<dt>Innsjekk</dt><dd>${esc(s.in)}</dd>`:""}
+    ${s.out?`<dt>Utsjekk</dt><dd>${esc(s.out)}</dd>`:""}
+    ${s.notes?`<dt>Notater</dt><dd style="white-space:pre-wrap;font-weight:500">${esc(s.notes)}</dd>`:""}</dl>`
+    : `<p class="muted">Navn, adresse og innsjekk er ikke lagt inn ennå.</p>`;
+  if(state.canWrite) html+=`<button class="btn ghost" type="button" id="stay-edit" style="margin-top:12px">${has?"Endre":"Legg inn"} info om overnattingen</button>`;
+  $("#stay-view").innerHTML=html;
+  const b=$("#stay-edit"); if(b) b.addEventListener("click",()=>{
+    $("#stay-name").value=s.name||""; $("#stay-addr").value=s.addr||""; $("#stay-in").value=s.in||""; $("#stay-out").value=s.out||""; $("#stay-notes").value=s.notes||"";
+    $("#stay-form").hidden=false; $("#stay-view").hidden=true; $("#stay-name").focus();
+  });
+}
+$("#stay-cancel").addEventListener("click",()=>{$("#stay-form").hidden=true;$("#stay-view").hidden=false;});
+$("#stay-form").addEventListener("submit",async e=>{
+  e.preventDefault(); const st=$("#stay-status");
+  const next={name:$("#stay-name").value.trim(),addr:$("#stay-addr").value.trim(),in:$("#stay-in").value.trim(),out:$("#stay-out").value.trim(),notes:$("#stay-notes").value.trim()};
+  st.textContent="Lagrer …"; st.className="status";
+  try{ await save("trip/stay",next); state.stay=next; $("#stay-form").hidden=true; $("#stay-view").hidden=false; renderStay(); st.textContent=""; }
+  catch(err){ st.textContent=errText(err); st.className="status err"; }
+});
+
+/* ---------- Steder ---------- */
+const GLYPH = {
+  vin:`<svg class="glyph" viewBox="0 0 60 60"><g fill="#efa7a2"><circle cx="24" cy="20" r="7"/><circle cx="38" cy="20" r="7"/><circle cx="31" cy="31" r="7"/><circle cx="20" cy="32" r="6"/><circle cx="42" cy="32" r="6"/><circle cx="31" cy="44" r="7"/></g></svg>`,
+  hage:`<svg class="glyph" viewBox="0 0 60 60"><circle cx="30" cy="24" r="14" fill="#a9cfa3"/><path d="M30 38 v20" stroke="#a9cfa3" stroke-width="3"/><path d="M30 50 q-14 -4 -16 -14 q12 2 16 14z" fill="#a9cfa3"/></svg>`,
+  slott:`<svg class="glyph" viewBox="0 0 60 60"><path fill="#ecd9a3" d="M6 56V20h8v6h6v-6h8v6h4v-6h8v6h6v-6h8v36H36V42a6 6 0 0 0-12 0v14z"/></svg>`,
+  strand:`<svg class="glyph" viewBox="0 0 60 60"><path d="M2 40 q8 -8 16 0 t16 0 t16 0 t16 0" stroke="#b9d6ea" stroke-width="4" fill="none"/><circle cx="40" cy="18" r="10" fill="#ecd9a3"/></svg>`
+};
+const TAGNAME={vin:"Vingård",hage:"Hage",slott:"Slott",strand:"Strand"};
+const PLACES = [
+  {t:"vin",name:"Chapel Down",where:"Small Hythe Rd, Tenterden TN30 7NG",drive:"ca. 20 min",dur:"2–4 t",
+   text:"Englands mest kjente vinprodusent, med omvisning i vinmarkene og vineriet, vinbutikk med smaksbar og restauranten The Swan.",
+   tips:["Guided Tour and Tasting fra ca. £30 per person, ca. 2 timer, fem viner","Pakker med lunsj i The Swan finnes også","The Swan ligger opp 36 trappetrinn uten heis","Bestill på forhånd, særlig i helger"],url:"https://chapeldown.com/pages/visit-us"},
+  {t:"vin",name:"Gusbourne",where:"Kenardington Rd, Appledore TN26 2BE",drive:"ca. 20 min",dur:"2–4 t",
+   text:"Prisbelønt musserende vin fra en eiendom som går tilbake til 1410. Smakerommet The Nest er åpent hver dag kl. 10–17.",
+   tips:["Classic Vineyard Tour and Tasting: £50","Estate Tour med tre retters lunsj: £120 (kl. 11 til ca. 15)","Bestill taxi hjem på forhånd om ingen vil kjøre"],url:"https://www.gusbourne.com/tours"},
+  {t:"hage",name:"Sissinghurst Castle Garden",where:"Biddenden Rd, nær Cranbrook TN17 2AB",drive:"ca. 40 min",dur:"2–3 t",
+   text:"En av Englands mest berømte hager, skapt av Vita Sackville-West og Harold Nicolson fra 1930-tallet. Hagerom, rosebed og tårnet med Vitas skriverom.",
+   tips:["Sommertid: hagen ca. kl. 11–17:30","Klatre i tårnet for utsikt over hele hagen","Parkering ca. £4–4,50 for ikke-medlemmer av National Trust","Restaurant og kafé på stedet"],url:"https://www.nationaltrust.org.uk/visit/kent/sissinghurst-castle-garden"},
+  {t:"hage",name:"Sissinghurst Estate",where:"Rundt Sissinghurst Castle Garden",drive:"ca. 40 min",dur:"1–2 t",
+   text:"Eiendommen rundt hagen er på 450 acres med jorder, skog, innsjø og gården Sissinghurst Castle Farm. Merkede rundturer på 1 og 3 miles.",
+   tips:["Eiendommen åpner ca. kl. 10, før hagen","Last ned kartet over eiendommen før turen","Gode sko, det kan være gjørmete"],url:"https://www.nationaltrust.org.uk/visit/kent/sissinghurst-castle-garden"},
+  {t:"slott",name:"Leeds Castle",where:"Maidstone ME17 1PL",drive:"ca. 1 t",dur:"3–4 t",
+   text:"Over 900 år gammelt slott på øyer i en innsjø, omgitt av 500 acres med park og hager. Labyrint, rovfuglshow og et museum for hundehalsbånd.",
+   tips:["Billetter på nett er billigere enn i porten","Billetten gjelder i 12 måneder","Passer på veien til Gatwick søndag"],url:"https://www.leeds-castle.com/visit/"},
+  {t:"slott",name:"Bodiam Castle",where:"Bodiam, nær Robertsbridge TN32 5UA",drive:"ca. 25 min",dur:"1,5–2 t",
+   text:"Romantisk vollgravslott fra 1380-tallet med vindeltrapper, skyttergang og portcullis. Fint å gå rundt vollgraven og langs elven.",
+   tips:["Ingen forhåndsbestilling nødvendig","Parkering £5 for ikke-medlemmer av National Trust","Bruktbokhandel ved elven"],url:"https://www.nationaltrust.org.uk/visit/sussex/bodiam-castle"},
+  {t:"strand",name:"Camber Sands",where:"Camber, East Sussex",drive:"ca. 10 min",dur:"Så lenge vi vil",
+   text:"Kilometerlang sandstrand med sanddyner rett utenfor Rye. Perfekt for en kveldstur med en flaske engelsk musserende og solnedgang.",
+   tips:["Sjekk tidevannet, stranden blir mye bredere ved fjære","Ta med pledd og glass","Vær forsiktig med bading, strømmen kan være sterk"],url:"https://www.visit1066country.com"}
+];
+function renderPlaces(f){
+  $("#places").innerHTML = PLACES.filter(p=>f==="alle"||p.t===f).map(p=>`<article class="card place">${GLYPH[p.t]}
+    <span class="tag ${p.t}">${TAGNAME[p.t]}</span>
+    <h3>${esc(p.name)}</h3>
+    <div class="drive"><span>Fra Rye: ${esc(p.drive)}</span><span>Sett av: ${esc(p.dur)}</span></div>
+    <p>${esc(p.text)}</p>
+    <ul>${p.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+    <div class="small muted">${esc(p.where)}</div>
+    <a href="${p.url}" target="_blank" rel="noopener" class="small">Nettside og bestilling</a></article>`).join("");
+}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderPlaces(b.dataset.f);
+}));
+renderPlaces("alle");
+
+/* ---------- Restauranter ---------- */
+const RESTOS = [
+  {n:"The Union",a:"East Street",k:"Moderne britisk",p:"Kåret til nr. 23 på Good Food Guides liste over Storbritannias 100 beste lokale restauranter 2026. Lokale råvarer i et gammelt pubbygg."},
+  {n:"Landgate Bistro",a:"5–6 Landgate",k:"Britisk bistro",p:"Prisbelønt bistro med økologiske viner fra Sussex på vinkartet. Høyt rangert av gjester for mat og service."},
+  {n:"The Fig",a:"High Street",k:"Hele dagen",p:"Livlig sted med meny som går fra frokost til kveld, og en god cocktailliste."},
+  {n:"The Mermaid Inn",a:"Mermaid Street",k:"Historisk vertshus",p:"Et av Englands eldste vertshus, med peis, lave bjelker og gammel smuglerhistorie. Fint til en drink selv om vi spiser andre steder."},
+  {n:"The Globe Inn Marsh",a:"10 Military Road",k:"Gastropub",p:"Pub rett nedenfor sentrum med solid mat og god stemning."},
+  {n:"The Ship Inn",a:"The Strand",k:"Pub",p:"Hyggelig pub ved Strand Quay, nær antikvariatene."},
+  {n:"Knoops",a:"Tower Street",k:"Sjokoladebar",p:"Kjent for varm sjokolade i alle styrker. Perfekt pause mellom butikkene."}
+];
+const half=Math.ceil(RESTOS.length/2);
+const rHtml = r=>`<div class="resto"><div><h3>${esc(r.n)}</h3><div class="addr">${esc(r.a)}</div></div><span class="chip" style="align-self:start">${esc(r.k)}</span><p>${esc(r.p)}</p></div>`;
+$("#restos-a").innerHTML=RESTOS.slice(0,half).map(rHtml).join("");
+$("#restos-b").innerHTML=RESTOS.slice(half).map(rHtml).join("");
+
+/* ---------- Påminnelser ---------- */
+const REMIND = [
+  {cls:"",when:"Nå",t:"Sjekk passet",d:"Passet må være gyldig under hele reisen. Fornyelse kan ta tid før sommeren."},
+  {cls:"",when:"Nå",t:"Bestill vingårdsturer",d:"Chapel Down og Gusbourne har begrenset plass, og vi er åtte. Bestill helgetidene tidlig."},
+  {cls:"",when:"Nå",t:"Leiebil eller minibuss",d:"Avklar transport fra Gatwick, hvem som kjører, og at førerne er komfortable med venstrekjøring."},
+  {cls:"soon",when:"Vinter/vår",t:"Søk UK ETA",d:"Nordmenn trenger elektronisk reisetillatelse (ETA) til Storbritannia. Uten den får man ikke gå om bord. Koster ca. £20 og gjelder i 2 år. Søk kun via gov.uk/eta eller den offisielle UK ETA-appen."},
+  {cls:"soon",when:"Vinter/vår",t:"Bestill restaurantbord",d:"Bord for åtte på fredag og lørdag kveld i Rye. Ring gjerne direkte."},
+  {cls:"soon",when:"Vinter/vår",t:"Reiseforsikring og helsetrygdkort",d:"Sjekk at reiseforsikringen dekker alle. Bestill Europeisk helsetrygdkort på helsenorge.no hvis du ikke har et gyldig."},
+  {cls:"later",when:"Uka før",t:"Sjekk inn hos Norwegian",d:"Sjekk inn i appen og legg boardingkortet i lommeboka på telefonen. Kontroller at setene stemmer med listen her."},
+  {cls:"later",when:"Uka før",t:"Last ned kart og billetter",d:"Offline-kart over Kent og Sussex, og billetter til slott og vingårder."},
+  {cls:"later",when:"Uka før",t:"Pund og kort",d:"Kort fungerer nesten overalt, men ha litt kontanter til små steder. Sjekk at kortet ikke har høye utenlandsgebyrer."},
+  {cls:"later",when:"Dagen før",t:"Lad alt og pakk adapter",d:"Storbritannia bruker støpsel type G med tre flate pinner."},
+  {cls:"later",when:"Reisedagen",t:"Vær på Gardermoen senest 05:10",d:"Flyet går 07:10. Sett på to vekkerklokker."}
+];
+$("#reminders").innerHTML=REMIND.map(r=>`<div class="remind ${r.cls}"><div class="when">${r.when}</div><div><b>${esc(r.t)}</b><div class="muted small">${esc(r.d)}</div></div></div>`).join("");
+
+/* ---------- Pakkeliste ---------- */
+const PACK = {
+  "Dokumenter":["Pass","UK ETA (bekreftelse)","Bankkort og litt pund","Førerkort (for de som kjører)","Europeisk helsetrygdkort","Reiseforsikringsbevis"],
+  "Klær":["Lag-på-lag: mai kan være kjølig","Regnjakke eller paraply","Gode sko til vinmarker og grus","Penere antrekk til middag","Kjole eller skjørt til hagebesøk","Solbriller og solhatt","Skjerf til kjølige kvelder"],
+  "Til hager og vin":["Liten sekk til dagsturer","Vannflaske","Pledd til stranden","Vinflaskebeskyttere til kofferten","Plass i bagasjen til innkjøp"],
+  "Toalettsaker":["Solkrem","Medisiner","Plaster til gnagsår","Sminke og hudpleie","Hårprodukter"],
+  "Teknikk":["Mobil og lader","Adapter type G","Powerbank","Hodetelefoner"]
+};
+let packState = ls.get("skdd-pack",{checked:{},extra:[]});
+function renderPack(){
+  const cats = Object.assign({},PACK); if(packState.extra.length) cats["Mine egne"]=packState.extra;
+  let i=0, total=0, done=0;
+  $("#pack").innerHTML = Object.entries(cats).map(([cat,items])=>`<div class="pack"><h3>${esc(cat)}</h3>${items.map(it=>{
+    const key=cat+"|"+it; const c=!!packState.checked[key]; total++; if(c) done++; const id="pk"+(i++);
+    return `<label for="${id}"><input type="checkbox" id="${id}" data-k="${esc(key)}"${c?" checked":""}><span>${esc(it)}</span></label>`;}).join("")}</div>`).join("");
+  $("#pack-bar").style.width = total? (done/total*100)+"%" : "0";
+  $("#pack-count").textContent = `${done} av ${total} pakket`;
+}
+$("#pack").addEventListener("change",e=>{ const k=e.target.dataset.k; if(!k) return; if(e.target.checked) packState.checked[k]=true; else delete packState.checked[k]; ls.set("skdd-pack",packState); renderPack(); });
+$("#pack-add").addEventListener("submit",e=>{ e.preventDefault(); const v=$("#pack-new").value.trim(); if(!v) return; if(!packState.extra.includes(v)) packState.extra.push(v); $("#pack-new").value=""; ls.set("skdd-pack",packState); renderPack(); });
+$("#pack-reset").addEventListener("click",()=>{ packState.checked={}; ls.set("skdd-pack",packState); renderPack(); });
+renderPack();
+
+/* ---------- Deltakere ---------- */
+const LEAF = `<svg class="leaf" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 C6 16 20 4 38 4 C36 22 24 34 4 36z" fill="#7fa77a"/><path d="M6 34 L30 10" stroke="#14261e" stroke-width="1.5"/></svg>`;
+function renderPeople(){
+  $("#people").innerHTML = PEOPLE.map(p=>{
+    const ph=state.photos[p.id]; const so=seatOf(p.id,"out"), sh=seatOf(p.id,"home");
+    const inner = ph ? `<img src="${esc(ph)}" alt="${esc(p.name)}">` : esc(p.initials);
+    const av = state.canWrite
+      ? `<button type="button" class="avatar" data-up="${p.id}" style="border:0;cursor:pointer" aria-label="Last opp bilde av ${esc(p.name)}"><span class="in">${inner}</span>${LEAF}</button>`
+      : `<div class="avatar"><span class="in">${inner}</span>${LEAF}</div>`;
+    const acts = state.canWrite ? `<div class="actions"><button class="linkbtn" type="button" data-up="${p.id}">${ph?"Bytt bilde":"Last opp bilde"}</button>${ph?`<button class="linkbtn" type="button" data-rm="${p.id}">Fjern</button>`:""}</div>` : "";
+    return `<div class="person">${av}<div class="name">${esc(p.name)}</div><div class="seats">Sete ut ${esc(so||"–")} · hjem ${esc(sh||"–")}</div>${acts}</div>`;
+  }).join("");
+  $("#people-lead").textContent = state.canWrite ? "Trykk på et bilde for å laste opp et nytt. Bildene blir synlige for alle som har lenken." : "Bilder og seter legges inn av den som administrerer siden.";
+}
+let upFor=null;
+$("#people").addEventListener("click",async e=>{
+  const up=e.target.closest("[data-up]"), rm=e.target.closest("[data-rm]");
+  if(up){ upFor=up.dataset.up; $("#photo-input").value=""; $("#photo-input").click(); }
+  if(rm){ const id=rm.dataset.rm; const st=$("#photo-status"); st.textContent="Fjerner …"; st.className="status";
+    try{ await removeDoc("people/"+id); delete state.photos[id]; renderPeople(); st.textContent=""; }catch(err){ st.textContent=errText(err); st.className="status err"; } }
+});
+$("#photo-input").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f||!upFor) return; const st=$("#photo-status");
+  st.textContent="Laster opp …"; st.className="status";
+  try{ const url=await shrink(f,320); await save("people/"+upFor,{photo:url}); state.photos[upFor]=url; renderPeople(); st.textContent="Bildet er lagret"; st.className="status ok"; }
+  catch(err){ st.textContent = err&&err.message==="img" ? "Kunne ikke lese bildet. Prøv en JPG eller PNG." : errText(err); st.className="status err"; }
+});
+function shrink(file,size){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file); const img=new Image();
+    img.onload=()=>{ const s=Math.min(img.width,img.height); const c=document.createElement("canvas"); c.width=c.height=size;
+      c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,size,size); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg",0.82)); };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("img"));}; img.src=url;
+  });
+}
+
+/* ---------- Lagring: delt database med lokal reserve ---------- */
+function errText(e){
+  const c=e&&e.code;
+  if(c==="invalid_argument"){ state.canWrite=false; renderAll(); return "Du har ikke tilgang til å endre her. Be eieren av siden om redigeringstilgang."; }
+  if(c==="quota_exceeded") return "Lagringsplassen er full.";
+  return "Kunne ikke lagre akkurat nå. Prøv igjen om litt.";
+}
+async function save(path,data){
+  if(state.db){ await state.db.doc(path).set(data); return; }
+  const all=ls.get("skdd-local",{}); all[path]=data; ls.set("skdd-local",all);
+}
+async function removeDoc(path){
+  if(state.db){ await state.db.doc(path).delete(); return; }
+  const all=ls.get("skdd-local",{}); delete all[path]; ls.set("skdd-local",all);
+}
+function loadLocal(){
+  const all=ls.get("skdd-local",{});
+  state.seats=(all["trip/seats"]||{}).seats||{}; state.stay=all["trip/stay"]||{};
+  state.photos={}; Object.keys(all).forEach(k=>{ if(k.startsWith("people/")&&all[k].photo) state.photos[k.slice(7)]=all[k].photo; });
+}
+function renderAll(){ renderSeatRows(); renderCabin(); renderStay(); renderPeople(); }
+
+/* Statisk kopi: data fra 30.12.2026 er bakt inn */
+/* Data hentes fra data.json i repoet */
+state.canWrite=false; state.isOwner=false; renderAll();
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{state.seats=d.seats||{}; state.stay=d.stay||{}; state.photos=d.photos||{}; renderAll();}).catch(()=>{});
+
+(async function connect(){ return;
+  if(!window.claude||typeof window.claude.use!=="function") return;
+  let db=null, user=null;
+  try{ db=await window.claude.use("db"); }catch(e){}
+  if(!db) return;
+  try{ user=await window.claude.use("user"); }catch(e){}
+  state.db=db; state.seats={}; state.stay={}; state.photos={};
+  try{ if(user&&typeof user.can==="function"){ const w=await user.can("data.write"); if(w===false) state.canWrite=false; } }catch(e){}
+  renderAll();
+  const slow=setTimeout(()=>{ $("#seat-status").textContent="Får ikke kontakt med lagringen ennå. Det som vises kan være utdatert."; },10000);
+  db.doc("trip/seats").onSnapshot(s=>{ if(!s.metadata.fromCache){clearTimeout(slow); if($("#seat-status").textContent.startsWith("Får ikke")) $("#seat-status").textContent="";}
+    const d=s.exists?s.data():{}; state.seats=JSON.parse(JSON.stringify((d&&d.seats)||{}));
+    const active=document.activeElement&&document.activeElement.id&&document.activeElement.id.startsWith("seat-");
+    if(!active) renderSeatRows(); renderCabin(); renderPeople(); },()=>clearTimeout(slow));
+  db.doc("trip/stay").onSnapshot(s=>{ state.stay=s.exists?Object.assign({},s.data()):{}; if($("#stay-form").hidden) renderStay(); },()=>{});
+  db.collection("people").onSnapshot(q=>{ const ph={}; q.docs.forEach(d=>{ const v=d.data(); if(v&&typeof v.photo==="string"&&v.photo.startsWith("data:image/")) ph[d.id]=v.photo; }); state.photos=ph; renderPeople(); },()=>{});
+})();
+})();
+</script>
+</body>
+</html>
