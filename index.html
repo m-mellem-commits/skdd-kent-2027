@@ -570,10 +570,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 (function(){
 "use strict";
 const PEOPLE = [
-  ["caroline","Caroline Malme"],["hanne","Hanne Ringen"],
-  ["hilde","Hilde Kathrine Gram Skjærseth"],["mette","Mette Syrstad"],["karianne","Karianne Tandberg"],
-  ["marianne","Marianne Mellem"],["helene","Helene Brandal"],["birgitte","Birgitte Øgrey"]
-].map(([id,name])=>({id,name,initials:name.split(" ").filter(Boolean).map((w,i,a)=>i===0||i===a.length-1?w[0]:"").join("")}));
+  ["caroline","Caroline","CM"],["hanne","Hanne","HR"],["hilde","Hilde Kathrine","HS"],["mette","Mette","MS"],
+  ["karianne","Karianne","KT"],["marianne","Marianne","MM"],["helene","Helene","HB"],["birgitte","Birgitte","BØ"]
+].map(([id,name,initials])=>({id,name,initials}));
 
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -786,7 +785,7 @@ function renderPeople(){
       ? `<button type="button" class="avatar" data-up="${p.id}" style="border:0;cursor:pointer" aria-label="Last opp bilde av ${esc(p.name)}"><span class="in">${inner}</span>${LEAF}</button>`
       : `<div class="avatar"><span class="in">${inner}</span>${LEAF}</div>`;
     const acts = state.canWrite ? `<div class="actions"><button class="linkbtn" type="button" data-up="${p.id}">${ph?"Bytt bilde":"Last opp bilde"}</button>${ph?`<button class="linkbtn" type="button" data-rm="${p.id}">Fjern</button>`:""}</div>` : "";
-    return `<div class="person">${av}<div class="name">${esc(p.name)}</div><div class="seats">Sete ut ${esc(so||"–")} · hjem ${esc(sh||"–")}</div>${acts}</div>`;
+    return `<div class="person">${av}<div class="name">${esc(p.name)}</div>${acts}</div>`;
   }).join("");
   $("#people-lead").textContent = state.canWrite ? "Trykk på et bilde for å laste opp et nytt. Bildene blir synlige for alle som har lenken." : "Bilder og seter legges inn av den som administrerer siden.";
 }
