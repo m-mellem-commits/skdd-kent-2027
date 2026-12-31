@@ -276,9 +276,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .seat-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.88rem;font-variant-numeric:tabular-nums}
 .seat-legend b{display:inline-block;min-width:2.2em;padding:1px 5px;margin-right:4px;border-radius:3px;background:var(--e-red);color:#fff;font-size:.75rem;text-align:center}
 @media (max-width:760px){.hero-art{top:auto;margin-top:-10px}}
-.day li a{display:inline-block;margin-left:4px;padding:0 8px;border:1px solid var(--e-red);border-radius:3px;color:var(--e-red);font-size:.85rem;font-weight:600;text-decoration:none;white-space:nowrap}
-.day li a::after{content:" ↗"}
-.day li a:hover{background:var(--e-red);color:#fff}
+.day li a,dl.kv a{display:inline-block;margin-left:4px;padding:0 8px;border:1px solid var(--e-red);border-radius:3px;color:var(--e-red);font-size:.85rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.day li a::after,dl.kv a::after{content:" ↗"}
+.day li a:hover,dl.kv a:hover{background:var(--e-red);color:#fff}
 </style>
 </head>
 <body>
@@ -658,7 +658,7 @@ function renderStay(){
     ${s.addr?`<dt>Adresse</dt><dd>${esc(s.addr)}</dd>`:""}
     ${s.in?`<dt>Innsjekk</dt><dd>${esc(s.in)}</dd>`:""}
     ${s.out?`<dt>Utsjekk</dt><dd>${esc(s.out)}</dd>`:""}
-    ${s.notes?`<dt>Notater</dt><dd style="white-space:pre-wrap;font-weight:500">${esc(s.notes)}</dd>`:""}</dl>`
+    ${s.notes?`<dt>Notater</dt><dd style="white-space:pre-wrap;font-weight:500">${linkify(s.notes)}</dd>`:""}</dl>`
     : `<p class="muted">Navn, adresse og innsjekk er ikke lagt inn ennå.</p>`;
   if(state.canWrite) html+=`<button class="btn ghost" type="button" id="stay-edit" style="margin-top:12px">${has?"Endre":"Legg inn"} info om overnattingen</button>`;
   $("#stay-view").innerHTML=html;
@@ -837,9 +837,15 @@ function renderAll(){ renderSeatRows(); renderCabin(); renderStay(); renderPeopl
 /* Statisk kopi: data fra 30.12.2026 er bakt inn */
 /* Data hentes fra data.json i repoet */
 state.canWrite=false; state.isOwner=false; renderAll();
+function linkify(str){
+  const s=esc(str);
+  const md=/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  if(md.test(s)) return s.replace(md,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+  return s.replace(/(^|\s)(https?:\/\/[^\s<]+)/g,(m,pre,u)=>`${pre}<a href="${u}" target="_blank" rel="noopener">Nettside</a>`);
+}
 function renderProgram(days){
   if(!Array.isArray(days)||!days.length) return;
-  $("#program-list").innerHTML = days.map(d=>`<div class="day"><div class="d">${esc(d.dag)}<small>${esc(d.undertittel||"")}</small></div><ol>${(Array.isArray(d.punkter)?d.punkter:[]).map(p=>`<li>${esc(p).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`)}</li>`).join("")}</ol></div>`).join("");
+  $("#program-list").innerHTML = days.map(d=>`<div class="day"><div class="d">${esc(d.dag)}<small>${esc(d.undertittel||"")}</small></div><ol>${(Array.isArray(d.punkter)?d.punkter:[]).map(p=>`<li>${linkify(p)}</li>`).join("")}</ol></div>`).join("");
 }
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{state.seats=d.seats||{}; state.stay=d.stay||{}; state.photos=d.photos||{}; renderAll(); renderProgram(d.program);}).catch(()=>{});
 
