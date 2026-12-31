@@ -1,5 +1,48 @@
 {
   "_hjelp": "Endre seter under 'seats' (out = utreise 20.05, home = retur 23.05). Lagre med 'Commit changes'. Siden oppdateres etter 1–2 minutter.",
+  "_hjelp_program": "Endre programmet under 'program'. Hver dag har 'dag', 'undertittel' og en liste 'punkter'. Hvert punkt står i anførselstegn med komma mellom.",
+  "program": [
+    {
+      "dag": "Torsdag",
+      "undertittel": "20.05 · ankomst",
+      "punkter": [
+        "07:10 avgang Gardermoen, landing Gatwick om morgenen",
+        "Hente leiebil/minibuss, kjøre til Rye (ca. 1 t 30 min)",
+        "Lunsj og første runde i Rye: Mermaid Street og St Mary's",
+        "Middag i Rye: The Union eller Landgate Bistro"
+      ]
+    },
+    {
+      "dag": "Fredag",
+      "undertittel": "21.05 · hager og bobler",
+      "punkter": [
+        "Morgen: tur rundt Sissinghurst Estate (eiendommen åpner før hagen)",
+        "Sissinghurst Castle Garden når hagen åpner, klatre i tårnet",
+        "Ettermiddag: omvisning og smaking på Chapel Down i Tenterden",
+        "Middag i Rye"
+      ]
+    },
+    {
+      "dag": "Lørdag",
+      "undertittel": "22.05 · slott og strand",
+      "punkter": [
+        "Morgen: Bodiam Castle",
+        "Estate Tour med lunsj på Gusbourne i Appledore (ca. kl. 11–15)",
+        "Solnedgang og bobler på Camber Sands",
+        "Siste middag i Rye"
+      ]
+    },
+    {
+      "dag": "Søndag",
+      "undertittel": "23.05 · hjemreise",
+      "punkter": [
+        "Utsjekk, kjøre mot Leeds Castle (ca. 1 t)",
+        "Leeds Castle og hagene om formiddagen",
+        "Kjøre til Gatwick (ca. 1 t), levere bil, være på flyplassen senest 14:25",
+        "16:25 avgang, 19:30 landing på Gardermoen"
+      ]
+    }
+  ],
   "seats": {
     "birgitte": {
       "home": "",

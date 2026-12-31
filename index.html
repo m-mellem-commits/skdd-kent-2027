@@ -365,7 +365,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <h2>Programmet</h2>
       <p class="lead">Et forslag som samler stedene logisk geografisk. Det forutsetter bil eller minibuss. Leeds Castle ligger på veien mot Gatwick, derfor passer det på hjemreisedagen.</p>
     </div></div>
-    <div class="card">
+    <div class="card" id="program-list">
       <div class="day"><div class="d">Torsdag<small>20.05 · ankomst</small></div><ol>
         <li>07:10 avgang Gardermoen, landing Gatwick om morgenen</li>
         <li>Hente leiebil/minibuss, kjøre til Rye (ca. 1 t 30 min)</li>
@@ -834,7 +834,11 @@ function renderAll(){ renderSeatRows(); renderCabin(); renderStay(); renderPeopl
 /* Statisk kopi: data fra 30.12.2026 er bakt inn */
 /* Data hentes fra data.json i repoet */
 state.canWrite=false; state.isOwner=false; renderAll();
-fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{state.seats=d.seats||{}; state.stay=d.stay||{}; state.photos=d.photos||{}; renderAll();}).catch(()=>{});
+function renderProgram(days){
+  if(!Array.isArray(days)||!days.length) return;
+  $("#program-list").innerHTML = days.map(d=>`<div class="day"><div class="d">${esc(d.dag)}<small>${esc(d.undertittel||"")}</small></div><ol>${(Array.isArray(d.punkter)?d.punkter:[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>`).join("");
+}
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{state.seats=d.seats||{}; state.stay=d.stay||{}; state.photos=d.photos||{}; renderAll(); renderProgram(d.program);}).catch(()=>{});
 
 (async function connect(){ return;
   if(!window.claude||typeof window.claude.use!=="function") return;
