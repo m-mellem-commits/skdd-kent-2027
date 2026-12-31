@@ -13,7 +13,7 @@ Pass på at anførselstegn og kommaer står som før.
 ## Slik endrer du programmet
 
 1. Åpne `data.json` og trykk på blyanten (Edit).
-2. Under `program` har hver dag `dag`, `undertittel` og `punkter`. Endre teksten mellom anførselstegnene, eller legg til et nytt punkt med komma foran:
+2. Under `program` har hver dag `dag`, `undertittel` og `punkter`. Endre teksten mellom anførselstegnene, eller legg til et nytt punkt med komma foran. Lenker skrives som `[Nettside](https://adresse.no)`:
    `"Middag i Rye", "Ny aktivitet her"`
 3. Trykk **Commit changes**. Siden oppdateres etter 1–2 minutter.
 

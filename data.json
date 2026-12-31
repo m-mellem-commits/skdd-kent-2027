@@ -1,14 +1,14 @@
 {
   "_hjelp": "Endre seter under 'seats' (out = utreise 20.05, home = retur 23.05). Lagre med 'Commit changes'. Siden oppdateres etter 1–2 minutter.",
-  "_hjelp_program": "Endre programmet under 'program'. Hver dag har 'dag', 'undertittel' og en liste 'punkter'. Hvert punkt står i anførselstegn med komma mellom.",
+  "_hjelp_program": "Endre programmet under 'program'. Hver dag har 'dag', 'undertittel' og en liste 'punkter'. Hvert punkt står i anførselstegn med komma mellom. Lenke skrives slik: [Nettside](https://adresse.no)",
   "program": [
     {
       "dag": "Torsdag",
       "undertittel": "20.05 · ankomst",
       "punkter": [
         "07:10 avgang Gardermoen, landing Gatwick om morgenen",
-        "Hente leiebil/minibuss, kjøre til Rye (ca. 1 t 30 min)",
-        "Lunsj og første runde i Rye: Mermaid Street og St Mary's",
+        "Transport til Rye (ca. 1 t 30 min)",
+        "Lunsj og bli kjent i Rye: Mermaid Street og St Mary's",
         "Middag i Rye: The Union eller Landgate Bistro"
       ]
     },
@@ -16,9 +16,9 @@
       "dag": "Fredag",
       "undertittel": "21.05 · hager og bobler",
       "punkter": [
-        "Morgen: tur rundt Sissinghurst Estate (eiendommen åpner før hagen)",
-        "Sissinghurst Castle Garden når hagen åpner, klatre i tårnet",
-        "Ettermiddag: omvisning og smaking på Chapel Down i Tenterden",
+        "Morgen: tur rundt Sissinghurst Estate (eiendommen åpner før hagen) · [Nettside](https://www.nationaltrust.org.uk/visit/kent/sissinghurst-castle-garden)",
+        "Sissinghurst Castle Garden når hagen åpner",
+        "Ettermiddag: omvisning og smaking på Chapel Down i Tenterden · [Nettside](https://chapeldown.com/)",
         "Middag i Rye"
       ]
     },
@@ -26,19 +26,19 @@
       "dag": "Lørdag",
       "undertittel": "22.05 · slott og strand",
       "punkter": [
-        "Morgen: Bodiam Castle",
-        "Estate Tour med lunsj på Gusbourne i Appledore (ca. kl. 11–15)",
+        "Morgen: hente elsykler og sykle til Gusbourne",
+        "Estate Tour med lunsj på Gusbourne i Appledore (ca. kl. 11–15) · [Nettside](https://www.gusbourne.com/)",
         "Solnedgang og bobler på Camber Sands",
-        "Siste middag i Rye"
+        "Sen middag"
       ]
     },
     {
       "dag": "Søndag",
       "undertittel": "23.05 · hjemreise",
       "punkter": [
-        "Utsjekk, kjøre mot Leeds Castle (ca. 1 t)",
+        "Utsjekk, kjøre mot Leeds Castle (ca. 1 t) · [Nettside](https://www.leeds-castle.com/)",
         "Leeds Castle og hagene om formiddagen",
-        "Kjøre til Gatwick (ca. 1 t), levere bil, være på flyplassen senest 14:25",
+        "Transport til Gatwick (ca. 1 t), levere bil, være på flyplassen senest 14:25",
         "16:25 avgang, 19:30 landing på Gardermoen"
       ]
     }

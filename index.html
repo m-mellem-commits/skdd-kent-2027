@@ -836,7 +836,7 @@ function renderAll(){ renderSeatRows(); renderCabin(); renderStay(); renderPeopl
 state.canWrite=false; state.isOwner=false; renderAll();
 function renderProgram(days){
   if(!Array.isArray(days)||!days.length) return;
-  $("#program-list").innerHTML = days.map(d=>`<div class="day"><div class="d">${esc(d.dag)}<small>${esc(d.undertittel||"")}</small></div><ol>${(Array.isArray(d.punkter)?d.punkter:[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>`).join("");
+  $("#program-list").innerHTML = days.map(d=>`<div class="day"><div class="d">${esc(d.dag)}<small>${esc(d.undertittel||"")}</small></div><ol>${(Array.isArray(d.punkter)?d.punkter:[]).map(p=>`<li>${esc(p).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`)}</li>`).join("")}</ol></div>`).join("");
 }
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{state.seats=d.seats||{}; state.stay=d.stay||{}; state.photos=d.photos||{}; renderAll(); renderProgram(d.program);}).catch(()=>{});
 
